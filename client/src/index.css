@@ -1,0 +1,90 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5; /* Comfortable line spacing improves readability for longer explanations */
+  font-weight: 400; /* Regular weight keeps the interface feeling light and uncluttered */
+  /* Tells the browser this app supports both light and dark colour schemes -
+     enabling the OS-level dark mode detection used further down in the file  */
+  color-scheme: light dark;
+  /* Default text colour: slightly off-white (0.87 opacity) rather than pure white,
+     reducing harsh contrast against the dark background to ease eye strain
+     during prolonged study sessions - aligns with Seppälä et al. (2020)       */
+  color: rgba(255, 255, 255, 0.87);
+  /* Dark background (#242424) is the foundation of the calm visual design -
+     low-luminance backgrounds reduce eye strain and support focus, consistent
+     with the minimalist, distraction-free interface described in the dissertation */
+  background-color: #242424;
+
+  font-synthesis: none; /* Prevents the browser from artificially bolding/italicising fonts */
+  text-rendering: optimizeLegibility; /* Improves kerning and ligatures for cleaner text rendering */
+  -webkit-font-smoothing: antialiased; /* Smoother font edges on macOS/iOS (WebKit browsers) */
+  -moz-osx-font-smoothing: grayscale; /* Equivalent smoothing for Firefox on macOS */
+}
+
+a {
+  font-weight: 500;
+  color: #646cff; /* Soft purple-blue - visible without being jarring on the dark background */
+  text-decoration: inherit; /* Inherits underline behaviour from context rather than forcing it */
+}
+a:hover {
+  color: #535bf2; /* Slightly deeper shade on hover to provide subtle interactive feedback */
+}
+
+/*  Body layout  
+   Centers the app horizontally and aligns content to the top of the viewport.
+   min-height: 100vh ensures the background fills the full screen even on
+   short-content pages, maintaining the clean dark aesthetic throughout.*/
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;  /* Aligns to top rather than vertically centring - better for scrollable content */ 
+  min-width: 320px; /* Minimum width ensures usability on small mobile screens */
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em; /* Large heading creates a clear visual hierarchy at the top of the app */
+  line-height: 1.1; /* Tighter line height on large headings prevents excessive spacing */
+}
+
+/* Button base styles  
+   Buttons use a subtle dark background with a transparent border by default.
+   The border-color transition on hover provides smooth, calm interactive feedback
+   consistent with the minimal animation approach described in my dissertation.  */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit; /* Ensures buttons use the same system font as the rest of the UI */
+  background-color: #1a1a1a; /* Slightly darker than the page background to distinguish interactive elements */
+  cursor: pointer;
+  transition: border-color 0.25s; /* Smooth 250ms border transition - subtle feedback without distraction */
+}
+button:hover {
+  border-color: #646cff; /* Blue border on hover signals interactivity using the same accent colour as links */
+}
+button:focus,
+button:focus-visible {
+  /* Restores the browser's native focus ring for keyboard navigation -
+     important for accessibility and inclusive design, which was a stated
+     priority throughout the project (Seppälä et al., 2020; Nugroho et al., 2025) */
+  outline: 4px auto -webkit-focus-ring-color;
+}
+/* Light mode overrides
+   Automatically applied when the user's OS is set to light mode.
+   This respects the user's system preference rather than forcing dark mode,
+   supporting the accessibility and inclusivity goals of this project. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547; /* Dark navy text on white - high contrast for readability in light mode */
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff; /* Slightly lighter purple for hover in light mode to maintain contrast */
+  }
+  button {
+    background-color: #f9f9f9; /* Near-white button background to distinguish from the white page in light mode */
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Declares the document type as HTML5 - required for modern browser rendering -->
+
+<!-- lang="en" declares the page language, which is important for screen readers
+     and assistive technologies, supporting the accessibility goals of the project
+     (Seppälä et al., 2020; Nugroho et al., 2025) -->
+<html lang="en">
+  <head>
+    <!-- UTF-8 encoding ensures all characters render correctly, including
+         any special characters that may appear in AI-generated explanations     -->
+    <meta charset="UTF-8" />
+    <!-- Favicon displayed in the browser tab - uses Vite's default SVG icon.
+         Could be replaced with a custom icon in a future iteration to strengthen
+         the application's identity and professionalism  -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+     <!-- Viewport meta tag ensures the layout scales correctly on mobile devices.
+         width=device-width matches the screen width; initial-scale=1.0 prevents
+         automatic zooming on load - important for accessibility and usability
+         across different devices (Nugroho et al., 2025)  -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiered Text Explainer</title>
+  </head>
+  <body>
+    <!-- The root div is the single mount point for the entire React application.
+         React's createRoot() in main.jsx targets this element and renders the
+         full component tree inside it - nothing else needs to be in the body    -->
+    <div id="root"></div>
+    <!-- Loads the React app as an ES module, with main.jsx as the entry point.
+         type="module" enables modern JavaScript module syntax (import/export)
+         and is required for Vite's module-based build system to function        -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

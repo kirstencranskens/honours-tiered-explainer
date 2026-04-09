@@ -1,0 +1,59 @@
+/* Root container 
+   Centers the entire application and constrains its maximum width to 1280px,
+   ensuring the layout remains readable on large screens without stretching
+   content too wide - consistent with the minimalist, focused design approach  */
+#root {
+  max-width: 1280px;
+  margin: 0 auto; /* Horizontal centering */
+  padding: 2rem;
+  text-align: center;
+}
+/* Logo styles 
+   Note: these styles are left over from Vite's default React template and are
+   not actively used in the study organiser UI. They have been retained but do
+   not affect the application's appearance or behaviour. */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter; /* Hints to the browser to optimise this element for filter transitions */
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+/* Logo spin animation (unused) 
+   Part of Vite's default template — not used in the study organiser.
+   Defines a full 360° rotation for the React logo.*/
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Reduced motion accessibility rule
+   Only applies the spinning animation if the user has NOT requested reduced
+   motion in their OS accessibility settings. This respects user preferences
+   and aligns with the inclusive design principles outlined in the dissertation
+   (Seppälä et al., 2020; Nugroho et al., 2025). Although the animation itself
+   is unused in this project, the pattern is worth noting - any future
+   animations added to the UI should follow this same media query approach.*/
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+/* Docs link style (unused) 
+   Template default for the "Read the docs" link — not present in the
+   study organiser UI.*/
+.read-the-docs {
+  color: #888;
+}
